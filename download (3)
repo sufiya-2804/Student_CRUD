@@ -1,0 +1,93 @@
+package com.student.student_CRUD;
+
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+
+import com.student.HQLDemo.Student;
+
+public class StudentDAO {
+
+    // INSERT
+    public void saveStudent(Student s) {
+        Session session = null;
+        Transaction tx = null;
+
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            tx = session.beginTransaction();
+
+            session.save(s);
+
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            e.printStackTrace();
+        } finally {
+            if (session != null) session.close();
+        }
+    }
+
+    // UPDATE
+    public void updateStudent(Student s2) {
+        Session session = null;
+        Transaction tx = null;
+
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            tx = session.beginTransaction();
+
+            session.update(s2);
+
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            e.printStackTrace();
+        } finally {
+            if (session != null) session.close();
+        }
+    }
+
+    // DELETE
+    public void deleteStudent(int id) {
+        Session session = null;
+        Transaction tx = null;
+
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            tx = session.beginTransaction();
+
+            Student s = session.get(Student.class, id);
+            if (s != null) {
+                session.delete(s);
+            }
+
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            e.printStackTrace();
+        } finally {
+            if (session != null) session.close();
+        }
+    }
+
+    // READ (LIST)
+    public List<Student> getAllStudents() {
+        Session session = null;
+        List<Student> list = null;
+
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            list = session
+                    .createQuery("from Student", Student.class)
+                    .list();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (session != null) session.close();
+        }
+
+        return list;
+    }
+}
